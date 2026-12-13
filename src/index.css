@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --esc-espresso: #160E0A;
+    --esc-roast: #231711;
+    --esc-caramel: #C87D3B;
+    --esc-caramel-light: #E3A364;
+    --esc-cream: #FBF8F3;
+    --esc-ivory: #EFE7DA;
+    --esc-beige: #E4D7C5;
+    --esc-olive: #4D5C40;
+    --esc-olive-muted: #7A8E68;
+    --esc-ink: #1A110C;
+    --esc-ink-muted: #5F4E44;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'SOFT' 60, 'WONK' 0;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Rich Glossy Glassmorphism Surfaces */
+.glass-light {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 253, 249, 0.88) 0%,
+    rgba(244, 236, 224, 0.68) 100%
+  );
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(200, 125, 59, 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    0 18px 40px -16px rgba(22, 14, 10, 0.12);
+}
+
+.glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(46, 30, 22, 0.78) 0%,
+    rgba(22, 14, 10, 0.64) 100%
+  );
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(251, 248, 243, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 244, 228, 0.22),
+    0 24px 48px -18px rgba(0, 0, 0, 0.62);
+}
+
+.glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(251, 248, 243, 0.92) 0%,
+    rgba(239, 231, 218, 0.84) 100%
+  );
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border-bottom: 1px solid rgba(22, 14, 10, 0.09);
+  box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Ambient Coffee Motion Keyframes (Compositor-only: transform & opacity) */
+@keyframes steamRise {
+  0% {
+    transform: translateY(10px) translateX(0px) scaleX(0.9);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  65% {
+    transform: translateY(-22px) translateX(5px) scaleX(1.1);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-44px) translateX(-4px) scaleX(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes beanOrbitSlow {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(360deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.5deg);
+  }
+}
+
+@keyframes cremaRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+}
+
+.animate-steam-1 {
+  animation: steamRise 4.2s ease-in-out infinite;
+}
+.animate-steam-2 {
+  animation: steamRise 4.8s ease-in-out 1.1s infinite;
+}
+.animate-steam-3 {
+  animation: steamRise 5.2s ease-in-out 2.2s infinite;
+}
+.animate-bean-orbit {
+  animation: beanOrbitSlow 24s linear infinite;
+}
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+.animate-crema-ripple {
+  animation: cremaRipple 5s ease-in-out infinite;
+}
+
+/* 3D Perspective Utility */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3,
+  .animate-bean-orbit,
+  .animate-float-gentle,
+  .animate-crema-ripple {
+    animation: none !important;
+  }
+}
